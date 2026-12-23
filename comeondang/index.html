@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>커몬댕댕 광주애견유치원&amp;애견호텔 — 홈페이지 제안용 데모</title>
+<meta name="description" content="커몬댕댕 광주애견유치원&amp;애견호텔 홈페이지 제안용 데모 시안 (실제 공식 홈페이지가 아닙니다)">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --cream:#FFFBF4;
+    --cream-2:#FFF6E9;
+    --ink:#1E2A23;
+    --ink-2:#3B4A41;
+    --muted:#6B7A71;
+    --green:#1E6B52;
+    --green-dark:#154C3B;
+    --green-soft:#E6F2EC;
+    --mint:#CFE9DC;
+    --accent:#EE8A45;
+    --accent-dark:#C9651F;
+    --accent-soft:#FDEBDD;
+    --line:#E5E1D6;
+    --white:#FFFFFF;
+    --radius:20px;
+    --radius-sm:14px;
+    --shadow:0 18px 40px -22px rgba(21,76,59,.35);
+    --shadow-sm:0 8px 20px -12px rgba(21,76,59,.28);
+    --max:1160px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Nanum Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.65;
+    font-size:16px;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+  ul,ol{padding:0;list-style:none}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;letter-spacing:.02em;
+    color:var(--green);background:var(--green-soft);
+    padding:7px 13px;border-radius:999px;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .eyebrow.light{color:#E9FFF5;background:rgba(255,255,255,.14)}
+  .section{padding:72px 0}
+  .section-head{margin-bottom:32px;max-width:720px}
+  .section-head h2{font-size:clamp(26px,4.2vw,38px);line-height:1.28;letter-spacing:-.03em;margin-top:14px}
+  .section-head p{margin-top:12px;color:var(--muted);font-size:16px}
+  .accent{color:var(--accent-dark)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 22px;border-radius:999px;border:1.5px solid transparent;
+    font-weight:700;font-size:15.5px;line-height:1.2;white-space:nowrap;
+    transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--green);color:#fff;box-shadow:var(--shadow-sm)}
+  .btn-primary:hover{background:var(--green-dark)}
+  .btn-accent{background:var(--accent);color:#1F1207}
+  .btn-accent:hover{background:#F89B58}
+  .btn-ghost{background:#fff;color:var(--green-dark);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--green)}
+  .btn-light{background:#fff;color:var(--green-dark)}
+  .btn-outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .btn-outline-light:hover{border-color:#fff}
+  .btn-sm{padding:10px 16px;font-size:14px}
+
+  /* ---------- 상단 데모 띠 ---------- */
+  .demo-ribbon{
+    background:var(--green-dark);color:#E9FFF5;font-size:12.5px;text-align:center;
+    padding:8px 16px;letter-spacing:.01em;
+  }
+  .demo-ribbon strong{color:#fff}
+
+  /* ---------- 헤더 ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,251,244,.9);backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(229,225,214,.8);
+  }
+  .header-inner{display:flex;align-items:center;gap:18px;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .brand-mark{
+    width:40px;height:40px;border-radius:12px;background:var(--green);
+    display:grid;place-items:center;color:#fff;
+  }
+  .brand-mark svg{width:22px;height:22px}
+  .brand-text{display:flex;flex-direction:column;line-height:1.15}
+  .brand-text strong{font-size:18px;letter-spacing:-.03em}
+  .brand-text small{font-size:11px;color:var(--muted);letter-spacing:0}
+  .nav{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:600;color:var(--ink-2)}
+  .nav a{padding:6px 0;border-bottom:2px solid transparent}
+  .nav a:hover{border-color:var(--accent);color:var(--green-dark)}
+  .header-cta{margin-left:6px}
+  .nav-toggle{
+    display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;
+    border:1px solid var(--line);background:#fff;align-items:center;justify-content:center;
+  }
+  .nav-toggle svg{width:22px;height:22px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 480px at 88% -10%, #FFE7CE 0%, rgba(255,231,206,0) 60%),
+      radial-gradient(700px 500px at -10% 110%, #DDF1E6 0%, rgba(221,241,230,0) 65%),
+      var(--cream);
+    padding:64px 0 56px;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(34px,5.6vw,58px);line-height:1.16;letter-spacing:-.045em;margin-top:18px;font-weight:800}
+  .hero .lead{margin-top:18px;font-size:17px;color:var(--ink-2);max-width:480px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .hero-chips li{
+    font-size:13.5px;font-weight:600;color:var(--green-dark);background:#fff;
+    border:1px solid var(--line);border-radius:999px;padding:8px 14px;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .hero-chips li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .hero-visual{position:relative}
+  .photo-ph{
+    position:relative;display:flex;align-items:center;justify-content:center;
+    background:
+      repeating-linear-gradient(135deg, rgba(30,107,82,.05) 0 14px, rgba(30,107,82,.02) 14px 28px),
+      linear-gradient(160deg,#E9F4EE 0%,#F6EFE1 100%);
+    border:2px dashed #B9CEC3;border-radius:var(--radius);
+    color:var(--green-dark);overflow:hidden;text-align:center;
+  }
+  .photo-ph--hero{aspect-ratio:4/3.4;min-height:320px}
+  .photo-ph .ph-inner{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px}
+  .photo-ph svg{width:46px;height:46px;opacity:.55}
+  .ph-tag{
+    display:inline-block;font-size:13px;font-weight:700;letter-spacing:0;
+    background:rgba(255,255,255,.85);border:1px solid #B9CEC3;
+    padding:6px 12px;border-radius:999px;color:var(--green-dark);
+  }
+  .hero-badge{
+    position:absolute;left:-18px;bottom:22px;
+    background:#fff;border-radius:18px;padding:14px 18px;box-shadow:var(--shadow);
+    border:1px solid var(--line);min-width:190px;
+  }
+  .hero-badge small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+  .hero-badge strong{display:block;font-size:20px;letter-spacing:-.03em;color:var(--green-dark)}
+  .hero-badge span{font-size:12px;color:var(--muted)}
+
+  /* ---------- 핵심 정보 스트립 ---------- */
+  .facts{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .facts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .fact{display:flex;gap:12px;align-items:flex-start;padding:22px 18px;border-left:1px solid var(--line)}
+  .fact:first-child{border-left:0}
+  .fact-icon{
+    flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:var(--green-soft);
+    display:grid;place-items:center;color:var(--green-dark);
+  }
+  .fact-icon svg{width:20px;height:20px}
+  .fact small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+  .fact strong{display:block;font-size:14.5px;line-height:1.4;letter-spacing:-.02em}
+
+  /* ---------- 서비스 ---------- */
+  .cards-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 22px;box-shadow:var(--shadow-sm);
+  }
+  .card .icon{
+    width:46px;height:46px;border-radius:14px;background:var(--accent-soft);
+    display:grid;place-items:center;color:var(--accent-dark);margin-bottom:16px;
+  }
+  .card .icon svg{width:24px;height:24px}
+  .card h3{font-size:18px;letter-spacing:-.03em;margin-bottom:8px}
+  .card p{font-size:14.5px;color:var(--ink-2)}
+  .card .meta{margin-top:14px;font-size:13px;font-weight:700;color:var(--green-dark)}
+  .card a.meta{text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- 요금 ---------- */
+  .pricing{background:linear-gradient(180deg,#fff 0%,var(--cream) 100%)}
+  .price-wrap{
+    display:grid;grid-template-columns:1.35fr .65fr;gap:20px;align-items:start;
+  }
+  .price-table{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);
+  }
+  .price-group{border-top:1px solid var(--line)}
+  .price-group:first-child{border-top:0}
+  .price-group-head{
+    display:flex;align-items:center;gap:10px;padding:16px 22px 8px;
+    font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--green-dark);
+  }
+  .price-group-head .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .price-row{
+    display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+    padding:12px 22px;border-top:1px dashed #E9E4D8;
+  }
+  .price-row:first-of-type{border-top:0}
+  .price-row .name{font-size:15.5px;font-weight:600}
+  .price-row .name small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+  .price-row .amount{font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--green-dark);white-space:nowrap}
+  .price-note{
+    background:var(--green-dark);color:#E9FFF5;border-radius:var(--radius);
+    padding:26px 24px;box-shadow:var(--shadow-sm);
+  }
+  .price-note h3{font-size:18px;color:#fff;margin-bottom:10px;letter-spacing:-.02em}
+  .price-note p{font-size:14px;color:#CBE9DC}
+  .price-note ul{margin-top:16px;display:grid;gap:10px}
+  .price-note li{font-size:13.5px;color:#E9FFF5;display:flex;gap:8px}
+  .price-note li::before{content:"✓";color:var(--accent);font-weight:800}
+  .source-note{margin-top:14px;font-size:12.5px;color:var(--muted)}
+
+  /* ---------- 갤러리 ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .gallery .photo-ph{aspect-ratio:4/3}
+  .nowrap{white-space:nowrap;display:inline-block}
+
+  /* ---------- CTA ---------- */
+  .cta-panel{
+    background:
+      radial-gradient(600px 300px at 100% 0%, rgba(238,138,69,.35) 0%, rgba(238,138,69,0) 70%),
+      var(--green-dark);
+    color:#fff;border-radius:28px;padding:44px;box-shadow:var(--shadow);
+  }
+  .cta-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
+  .cta-panel h2{font-size:clamp(24px,3.6vw,34px);line-height:1.3;letter-spacing:-.035em;margin-top:14px}
+  .cta-panel .lead{color:#CBE9DC;margin-top:12px;font-size:15.5px;max-width:460px}
+  .steps{display:grid;gap:10px;margin-top:0}
+  .step{
+    display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 16px;
+  }
+  .step .num{
+    flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--accent);
+    color:#1F1207;font-weight:800;font-size:14px;display:grid;place-items:center;
+  }
+  .step strong{display:block;font-size:15px}
+  .step span{font-size:13.5px;color:#CBE9DC}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .cta-note{margin-top:18px;font-size:12.5px;color:#A9D2BF}
+  .ph-chip{
+    display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:6px;
+    background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.55);color:#FFF3E4;
+    letter-spacing:0;
+  }
+  .ph-chip.dark{background:var(--accent-soft);border-color:#D9A276;color:var(--accent-dark)}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:820px;margin:0 auto;display:grid;gap:10px}
+  .faq details{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:0 20px;box-shadow:var(--shadow-sm);
+  }
+  .faq summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;
+    padding:18px 0;font-weight:700;font-size:16px;letter-spacing:-.02em;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{
+    content:"Q";flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+    background:var(--green-soft);color:var(--green-dark);font-size:13px;font-weight:800;
+    display:grid;place-items:center;
+  }
+  .faq summary::after{
+    content:"+";margin-left:auto;font-size:22px;font-weight:400;color:var(--muted);
+    transition:transform .2s ease;
+  }
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq .answer{padding:0 0 18px 38px;font-size:14.5px;color:var(--ink-2)}
+  .faq .answer p+p{margin-top:8px}
+
+  /* ---------- 위치 ---------- */
+  .location{background:#fff;border-top:1px solid var(--line)}
+  .loc-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:28px;align-items:stretch}
+  .loc-info{display:flex;flex-direction:column;gap:18px}
+  .loc-block{display:flex;gap:12px;align-items:flex-start}
+  .loc-block .fact-icon{width:42px;height:42px;border-radius:12px}
+  .loc-block small{display:block;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.01em}
+  .loc-block strong{display:block;font-size:16px;letter-spacing:-.02em;line-height:1.45}
+  .loc-block span.sub{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  .loc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+  .map-ph{
+    min-height:300px;border-radius:var(--radius);border:2px dashed #B9CEC3;
+    background:
+      linear-gradient(rgba(30,107,82,.06) 1px, transparent 1px) 0 0/28px 28px,
+      linear-gradient(90deg, rgba(30,107,82,.06) 1px, transparent 1px) 0 0/28px 28px,
+      linear-gradient(160deg,#EAF5EF,#F8F1E2);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    color:var(--green-dark);text-align:center;padding:24px;
+  }
+  .map-ph svg{width:42px;height:42px;opacity:.6}
+
+  /* ---------- 푸터 ---------- */
+  .site-footer{background:var(--green-dark);color:#D7EFE3;padding-top:44px}
+  .footer-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;padding-bottom:32px}
+  .footer-brand{display:flex;align-items:center;gap:10px;color:#fff}
+  .footer-brand .brand-mark{background:rgba(255,255,255,.14)}
+  .footer-brand strong{font-size:18px;display:block}
+  .footer-brand small{font-size:12px;color:#A9D2BF}
+  .footer-desc{margin-top:14px;font-size:13.5px;color:#A9D2BF;max-width:420px}
+  .footer-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .footer-links a{
+    font-size:13px;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 12px;
+  }
+  .footer-links a:hover{border-color:#fff;color:#fff}
+  .footer-info{display:grid;gap:8px;font-size:13.5px}
+  .footer-info div{display:flex;gap:12px}
+  .footer-info dt{color:#8FBFA9;min-width:72px;font-weight:600}
+  .footer-info dd{color:#E9FFF5}
+  .demo-banner{
+    background:#FFF3E2;color:#3D2A14;padding:22px 0;
+  }
+  .demo-banner .inner{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .demo-banner .badge{
+    flex:0 0 auto;background:var(--accent);color:#2A1707;font-weight:800;font-size:13px;
+    border-radius:999px;padding:6px 12px;
+  }
+  .demo-banner strong{display:block;font-size:16px;letter-spacing:-.02em}
+  .demo-banner p{font-size:13px;color:#6B5237;margin-top:4px;max-width:820px}
+
+  /* ---------- 모바일 하단 바 ---------- */
+  .mobile-bar{display:none}
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
+    background:var(--green-dark);color:#fff;font-size:13.5px;padding:12px 18px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:80;box-shadow:var(--shadow);
+    max-width:calc(100vw - 32px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:30px}
+    .hero-badge{left:14px}
+    .facts-grid{grid-template-columns:repeat(2,1fr)}
+    .fact:nth-child(3){border-left:0}
+    .fact:nth-child(n+3){border-top:1px solid var(--line)}
+    .cards-4{grid-template-columns:repeat(2,1fr)}
+    .price-wrap{grid-template-columns:1fr}
+    .cta-grid{grid-template-columns:1fr}
+    .loc-grid{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:760px){
+    .section{padding:54px 0}
+    .header-inner{height:60px}
+    .nav{
+      display:none;position:absolute;left:0;right:0;top:100%;
+      flex-direction:column;gap:0;background:var(--cream);
+      border-bottom:1px solid var(--line);padding:8px 20px 16px;margin:0;
+    }
+    .nav.open{display:flex}
+    .nav a{padding:12px 0;border-bottom:1px solid var(--line)}
+    .nav a:last-child{border-bottom:0}
+    .header-cta{display:none}
+    .nav-toggle{display:inline-flex}
+    .hero{padding:40px 0 44px}
+    .photo-ph--hero{min-height:230px}
+    .hero-badge{left:12px;bottom:12px;padding:12px 14px}
+    .cards-4{grid-template-columns:1fr}
+    .cta-panel{padding:28px 22px;border-radius:22px}
+    .price-row{padding:12px 18px}
+    .price-group-head{padding:14px 18px 6px}
+    .faq .answer{padding-left:0}
+    body{padding-bottom:74px}
+    .mobile-bar{
+      display:grid;grid-template-columns:1fr 1.3fr;gap:8px;
+      position:fixed;left:0;right:0;bottom:0;z-index:70;
+      background:rgba(255,251,244,.96);border-top:1px solid var(--line);
+      padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+      backdrop-filter:blur(8px);
+    }
+    .mobile-bar .btn{padding:13px 12px;font-size:14.5px}
+  }
+  @media (max-width:420px){
+    .facts-grid{grid-template-columns:1fr}
+    .fact{border-left:0!important;border-top:1px solid var(--line)}
+    .fact:first-child{border-top:0}
+    .gallery{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-ribbon"><strong>제안용 데모 시안</strong> · 실제 매장 공식 홈페이지가 아닙니다</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="커몬댕댕 처음으로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="15" rx="4.6" ry="3.6"/><circle cx="5.6" cy="10.2" r="2"/><circle cx="9.4" cy="6.6" r="2"/><circle cx="14.6" cy="6.6" r="2"/><circle cx="18.4" cy="10.2" r="2"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>커몬댕댕</strong>
+        <small>광주애견유치원 &amp; 애견호텔</small>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#services">유치원·호텔</a>
+      <a href="#pricing">요금</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#location">오시는 길</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="#booking">상담 문의</a>
+    <button class="nav-toggle" id="navToggle" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">광주 광산구 월곡동 · 애견 유치원 &amp; 애견 호텔</p>
+        <h1>우리 아이가<br>기다려지는 하루,<br><span class="accent">커몬댕댕</span></h1>
+        <p class="lead">애견 유치원과 1박 24시간 호텔링을 한 곳에서. 수완지구에서 차로 11분(3.7km) 거리, 광주 광산구 월곡동에 있습니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#booking">상담 · 예약 문의</a>
+          <a class="btn btn-ghost" href="tel:0507-1461-9324">전화 0507-1461-9324</a>
+        </div>
+        <ul class="hero-chips" aria-label="주요 정보">
+          <li>수완지구에서 차 11분</li>
+          <li>방문자 리뷰 121개</li>
+          <li>08:00 오픈</li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <figure class="photo-ph photo-ph--hero">
+          <div class="ph-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.3"/><path d="M4 17l4.5-4 3.5 3 3-2.5L20 17"/></svg>
+            <span class="ph-tag">[실제 매장 사진 교체]</span>
+          </div>
+        </figure>
+        <div class="hero-badge">
+          <small>1박 호텔링 (24시간)</small>
+          <strong>35,000원</strong>
+          <span>유치원 1회 25,000원부터</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 핵심 정보 스트립 -->
+  <section class="facts" aria-label="매장 핵심 정보">
+    <div class="wrap facts-grid">
+      <div class="fact">
+        <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+        <div><small>위치</small><strong>광주 광산구 월곡동</strong></div>
+      </div>
+      <div class="fact">
+        <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+        <div><small>전화</small><strong>0507-1461-9324</strong></div>
+      </div>
+      <div class="fact">
+        <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <div><small>영업 시작</small><strong>08:00 오픈</strong></div>
+      </div>
+      <div class="fact">
+        <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 2.8 1.1-6.1L3.2 9.4l6.1-.8z"/></svg></span>
+        <div><small>리뷰</small><strong>방문자 121 · 블로그 31</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 서비스 -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">이용 안내</p>
+        <h2>유치원과 호텔링,<br>두 가지를 한 곳에서</h2>
+        <p>커몬댕댕 광주애견유치원&amp;애견호텔은 애견 유치원과 애견 호텔링을 함께 운영합니다.</p>
+      </div>
+      <div class="cards-4">
+        <article class="card">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9l8-5 8 5v10"/><path d="M9 19v-5h6v5"/></svg></span>
+          <h3>애견 유치원</h3>
+          <p>횟수권 1회 25,000원부터. 주3회·주4회·주5회 정기권으로 이용할 수 있습니다.</p>
+          <p class="meta">1회 25,000원 ~ 정기권 주5회 450,000원</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-7l2-5h14l2 5v7"/><path d="M3 14h18"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/><path d="M8 9h8"/></svg></span>
+          <h3>애견 호텔링</h3>
+          <p>1박 호텔링(24시간) 35,000원, 장기 호텔링(30박) 700,000원으로 안내되어 있습니다.</p>
+          <p class="meta">1박 35,000원 · 30박 700,000원</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M13 11h.01M17 11h.01"/></svg></span>
+          <h3>상담 · 문의</h3>
+          <p>예약 전화 0507-1461-9324 또는 네이버 톡톡으로 문의해 주세요. 온라인 예약 페이지는 제작 시 연결됩니다.</p>
+          <p class="meta"><span class="ph-chip dark">[예약 링크 연결]</span></p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></span>
+          <h3>인스타그램</h3>
+          <p>매장의 일상과 소식을 인스타그램 계정에서 확인할 수 있습니다.</p>
+          <a class="meta" href="https://www.instagram.com/c.mon_suwan" target="_blank" rel="noopener">@c.mon_suwan 바로가기 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 요금 -->
+  <section class="section pricing" id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">요금표</p>
+        <h2>유치원 · 호텔링 요금 한눈에 보기</h2>
+        <p>네이버 플레이스에 공개된 가격표를 기준으로 정리했습니다.</p>
+      </div>
+      <div class="price-wrap">
+        <div>
+          <div class="price-table" role="table" aria-label="유치원 및 호텔링 요금표">
+            <div class="price-group" role="rowgroup">
+              <div class="price-group-head" role="row"><span class="dot" aria-hidden="true"></span><span role="columnheader">애견 유치원</span></div>
+              <div class="price-row" role="row"><span class="name" role="cell">횟수권 <small>1회 이용</small></span><span class="amount" role="cell">25,000원</span></div>
+              <div class="price-row" role="row"><span class="name" role="cell">정기권 <small>주 3회</small></span><span class="amount" role="cell">350,000원</span></div>
+              <div class="price-row" role="row"><span class="name" role="cell">정기권 <small>주 4회</small></span><span class="amount" role="cell">400,000원</span></div>
+              <div class="price-row" role="row"><span class="name" role="cell">정기권 <small>주 5회</small></span><span class="amount" role="cell">450,000원</span></div>
+            </div>
+            <div class="price-group" role="rowgroup">
+              <div class="price-group-head" role="row"><span class="dot" aria-hidden="true"></span><span role="columnheader">애견 호텔링</span></div>
+              <div class="price-row" role="row"><span class="name" role="cell">1박 호텔링 <small>24시간</small></span><span class="amount" role="cell">35,000원</span></div>
+              <div class="price-row" role="row"><span class="name" role="cell">장기 호텔링 <small>30박</small></span><span class="amount" role="cell">700,000원</span></div>
+            </div>
+          </div>
+          <p class="source-note">출처: 2026-12-22 확인한 네이버 플레이스 공개 가격표. 실제 요금과 적용 조건은 달라질 수 있으니 이용 전 매장에 확인해 주세요.</p>
+        </div>
+        <aside class="price-note">
+          <h3>예약 전 확인해 주세요</h3>
+          <p>요금·이용 가능 여부는 상담 후 안내받을 수 있습니다. 전화나 네이버 톡톡으로 문의해 주세요.</p>
+          <ul>
+            <li>유치원: 횟수권 1회 25,000원</li>
+            <li>호텔링: 1박(24시간) 35,000원</li>
+            <li>상담 전화: 0507-1461-9324</li>
+            <li>영업 시작: 08:00</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 갤러리 -->
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">매장 미리보기</p>
+        <h2>사진으로 보는 커몬댕댕</h2>
+        <p>아래 자리는 제작할 때 매장에서 받은 실제 사진으로 교체됩니다.</p>
+      </div>
+      <div class="gallery">
+        <figure class="photo-ph"><div class="ph-inner"><span class="ph-tag">[실제 매장 사진 교체]</span></div></figure>
+        <figure class="photo-ph"><div class="ph-inner"><span class="ph-tag">[실제 매장 사진 교체]</span></div></figure>
+        <figure class="photo-ph"><div class="ph-inner"><span class="ph-tag">[실제 매장 사진 교체]</span></div></figure>
+        <figure class="photo-ph"><div class="ph-inner"><span class="ph-tag">[실제 매장 사진 교체]</span></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" id="booking">
+    <div class="wrap">
+      <div class="cta-panel">
+        <div class="cta-grid">
+          <div>
+            <p class="eyebrow light">상담 · 예약 문의</p>
+            <h2>우선 전화나 네이버 톡톡으로<br>편하게 물어보세요</h2>
+            <p class="lead">유치원 정기권, 호텔링 일정, 이용 조건 등 궁금한 점을 상담해 드립니다. 상담 후 예약으로 이어집니다.</p>
+            <div class="cta-actions">
+              <a class="btn btn-light" href="tel:0507-1461-9324">전화 상담 0507-1461-9324</a>
+              <button type="button" class="btn btn-accent" data-ph="네이버 톡톡 링크">네이버 톡톡 문의 <span class="ph-chip dark">[링크 연결]</span></button>
+              <a class="btn btn-outline-light" href="https://www.instagram.com/c.mon_suwan" target="_blank" rel="noopener">인스타그램 DM @c.mon_suwan</a>
+            </div>
+            <p class="cta-note">온라인 예약 폼 자리: <span class="ph-chip">[예약 링크 연결]</span> — 제작 시 네이버 예약 또는 예약 폼과 연결됩니다.</p>
+          </div>
+          <ol class="steps" aria-label="상담 진행 순서">
+            <li class="step"><span class="num">1</span><div><strong>전화 · 톡톡 문의</strong><span>0507-1461-9324 또는 네이버 톡톡으로 연락</span></div></li>
+            <li class="step"><span class="num">2</span><div><strong>일정 · 요금 확인</strong><span>이용할 날짜와 유치원·호텔링 이용 조건 확인</span></div></li>
+            <li class="step"><span class="num">3</span><div><strong>예약 확정</strong><span>상담 후 일정에 맞춰 예약</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <p class="eyebrow">FAQ</p>
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>유치원 요금은 어떻게 되나요?</summary>
+          <div class="answer">
+            <p>횟수권은 1회 25,000원이고, 정기권은 주 3회 350,000원 · 주 4회 400,000원 · 주 5회 450,000원으로 안내되어 있습니다.</p>
+            <p>(2026-12-22 네이버 플레이스 공개 가격표 기준입니다.)</p>
+          </div>
+        </details>
+        <details>
+          <summary>호텔링은 어떻게 이용하나요?</summary>
+          <div class="answer">
+            <p>1박 호텔링(24시간)은 35,000원, 장기 호텔링(30박)은 700,000원으로 안내되어 있습니다. 상세한 이용 조건은 매장으로 문의해 주세요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>예약과 상담은 어떻게 하나요?</summary>
+          <div class="answer">
+            <p>전화 0507-1461-9324 또는 네이버 톡톡으로 문의하실 수 있습니다. 인스타그램(@c.mon_suwan) DM도 확인하고 있습니다.</p>
+            <p>온라인 예약 페이지 자리는 <span class="ph-chip dark">[예약 링크 연결]</span> 표시된 곳에 제작 시 연결됩니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>몇 시에 문을 여나요?</summary>
+          <div class="answer">
+            <p>08:00에 영업을 시작합니다. 마감 시간과 휴무일은 <span class="ph-chip dark">[확인 후 기재]</span> 매장에 문의해 주세요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>견종·연령·예방접종 등 이용 조건이 있나요?</summary>
+          <div class="answer">
+            <p>이용 가능한 견종·연령과 예방접종 조건은 <span class="ph-chip dark">[확인 후 기재]</span> 매장으로 문의해 주시면 자세히 안내받을 수 있습니다. 확인되는 대로 이 페이지에 정리해 드립니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>주차는 가능한가요?</summary>
+          <div class="answer">
+            <p>주차 가능 여부는 <span class="ph-chip dark">[확인 후 기재]</span> 매장에 문의해 주세요.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 위치 -->
+  <section class="section location" id="location">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">오시는 길</p>
+        <h2>광주 광산구 월곡동, 수완지구에서 차 11분</h2>
+      </div>
+      <div class="loc-grid">
+        <div class="loc-info">
+          <div class="loc-block">
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+            <div>
+              <small>주소</small>
+              <strong>전남광주통합특별시 광산구 <span class="nowrap">사암로340번안길 6-9</span><br>정헌빌딩 4층</strong>
+              <span class="sub">수완지구 출발 차 11분 · 3.7km</span>
+            </div>
+          </div>
+          <div class="loc-block">
+            <span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+            <div>
+              <small>전화</small>
+              <strong>0507-1461-9324</strong>
+              <span class="sub">영업 시작 08:00</span>
+            </div>
+          </div>
+          <div class="loc-actions">
+            <a class="btn btn-primary btn-sm" href="https://map.naver.com/p/entry/place/1205277917/" target="_blank" rel="noopener">네이버 지도로 보기</a>
+            <a class="btn btn-ghost btn-sm" href="https://place.map.kakao.com/1112821933/" target="_blank" rel="noopener">카카오맵으로 보기</a>
+            <button type="button" class="btn btn-ghost btn-sm" id="copyAddr" data-addr="전남광주통합특별시 광산구 사암로340번안길 6-9 정헌빌딩 4층">주소 복사</button>
+          </div>
+        </div>
+        <div class="map-ph" aria-label="지도 영역">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+          <span class="ph-tag">[지도 임베드 영역 — 제작 시 네이버·카카오 지도 연결]</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="15" rx="4.6" ry="3.6"/><circle cx="5.6" cy="10.2" r="2"/><circle cx="9.4" cy="6.6" r="2"/><circle cx="14.6" cy="6.6" r="2"/><circle cx="18.4" cy="10.2" r="2"/></svg>
+        </span>
+        <span><strong>커몬댕댕 광주애견유치원&amp;애견호텔</strong><small>광주 광산구 월곡동</small></span>
+      </div>
+      <p class="footer-desc">애견 유치원과 애견 호텔링을 함께 운영합니다. 수완지구에서 차 11분(3.7km).</p>
+      <div class="footer-links">
+        <a href="https://map.naver.com/p/entry/place/1205277917/" target="_blank" rel="noopener">네이버 플레이스</a>
+        <a href="https://place.map.kakao.com/1112821933/" target="_blank" rel="noopener">카카오맵</a>
+        <a href="https://www.instagram.com/c.mon_suwan" target="_blank" rel="noopener">인스타그램 @c.mon_suwan</a>
+      </div>
+    </div>
+    <dl class="footer-info">
+      <div><dt>상호</dt><dd>커몬댕댕 광주애견유치원&amp;애견호텔</dd></div>
+      <div><dt>주소</dt><dd>전남광주통합특별시 광산구 사암로340번안길 6-9 정헌빌딩 4층</dd></div>
+      <div><dt>전화</dt><dd>0507-1461-9324</dd></div>
+      <div><dt>영업</dt><dd>08:00 오픈 (마감 시간·휴무일은 매장 문의)</dd></div>
+      <div><dt>리뷰</dt><dd>네이버 방문자 리뷰 121 · 블로그 리뷰 31 (2026-12-22 기준)</dd></div>
+    </dl>
+  </div>
+  <div class="demo-banner" role="note">
+    <div class="wrap inner">
+      <span class="badge">데모</span>
+      <div>
+        <strong>이 페이지는 제안용 데모입니다</strong>
+        <p>실제 매장의 공식 홈페이지가 아니며, 홈페이지 제작 제안을 위해 만든 시안입니다. 표기된 상호·주소·전화·요금·리뷰 수는 2026-12-22 네이버 플레이스 공개 정보 기준이며, 실제와 다를 수 있습니다. [ ] 로 표시된 사진·지도·예약 링크는 제작 시 실제 내용으로 교체됩니다.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" aria-label="빠른 상담">
+  <a class="btn btn-ghost" href="tel:0507-1461-9324">전화 상담</a>
+  <a class="btn btn-primary" href="#booking">상담 · 예약 문의</a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var nav = document.getElementById('nav');
+  var toggle = document.getElementById('navToggle');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function(e){
+      if (e.target.tagName === 'A') { nav.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }
+    });
+  }
+
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+  }
+  document.querySelectorAll('[data-ph]').forEach(function(el){
+    el.addEventListener('click', function(){
+      showToast('제안용 데모입니다 — 제작 시 "' + el.getAttribute('data-ph') + '"이(가) 연결됩니다.');
+    });
+  });
+
+  var copyBtn = document.getElementById('copyAddr');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function(){
+      var addr = copyBtn.getAttribute('data-addr');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(function(){ showToast('주소를 복사했습니다'); }, function(){ showToast(addr); });
+      } else { showToast(addr); }
+    });
+  }
+})();
+</script>
+</body>
+</html>

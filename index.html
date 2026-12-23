@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>사이트 모음</title>
+<style>
+  :root { --bg:#0b0f16; --panel:#121826; --line:rgba(255,255,255,.09); --text:#eef2f8; --muted:#93a0b5; --gold:#f4c95d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif; line-height:1.55; min-height:100vh; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 64px 20px 72px; }
+  h1 { font-size: 26px; margin: 0 0 8px; letter-spacing: -.02em; }
+  p.sub { color: var(--muted); margin: 0 0 32px; font-size: 15px; }
+  a.card { display:block; text-decoration:none; color:inherit; background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:22px 22px; margin-bottom:14px; transition: transform .12s ease, border-color .12s ease; }
+  a.card:hover { transform: translateY(-2px); border-color: rgba(244,201,93,.5); }
+  .num { display:inline-block; font-size:12px; font-weight:700; color:var(--gold); letter-spacing:.08em; margin-bottom:6px; }
+  .name { font-size: 19px; font-weight: 800; margin: 0 0 4px; }
+  .desc { color: var(--muted); font-size: 14px; margin: 0; }
+  .url { margin-top: 10px; font-size: 12px; color: #6f7d94; word-break: break-all; }
+  footer { margin-top: 30px; font-size: 12px; color: #6f7d94; }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>사이트 모음</h1>
+    <p class="sub">아래 세 개 페이지를 한 곳에 정리해 둔 페이지입니다.</p>
+
+    <a class="card" href="./comeondang/">
+      <span class="num">01</span>
+      <p class="name">커몬댕댕 광주애견유치원&amp;애견호텔 — 홈페이지 제안용 데모</p>
+      <p class="desc">소상공인 홈페이지 제작 제안용 데모 시안 (실제 공식 홈페이지가 아닙니다)</p>
+      <div class="url">/comeondang/</div>
+    </a>
+
+    <a class="card" href="./portfolio/">
+      <span class="num">02</span>
+      <p class="name">숏폼·카드뉴스 제작 대행 포트폴리오</p>
+      <p class="desc">10장 PPT형 제안서·포트폴리오 (샘플 카드뉴스·릴스 프레임, 패키지, FAQ)</p>
+      <div class="url">/portfolio/</div>
+    </a>
+
+    <a class="card" href="./whatif/">
+      <span class="num">03</span>
+      <p class="name">What If Money — Card Studio (MVP)</p>
+      <p class="desc">머니 왓이프 계산기 → 9:16 카드 PNG + 40초 릴스 스크립트 + 캡션 생성 웹앱 프로토타입</p>
+      <div class="url">/whatif/</div>
+    </a>
+
+    <footer>GitHub Pages · 정적 페이지</footer>
+  </main>
+</body>
+</html>

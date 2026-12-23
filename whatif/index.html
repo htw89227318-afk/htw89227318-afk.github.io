@@ -1,0 +1,1286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>What If Money — Card Studio (MVP)</title>
+<style>
+  :root{
+    --bg:#070b12;
+    --bg-2:#0a111d;
+    --panel:#0d1522;
+    --panel-2:#111b2c;
+    --line:rgba(255,255,255,.08);
+    --line-2:rgba(255,255,255,.14);
+    --text:#f3f6fb;
+    --muted:#8d9ab1;
+    --faint:#5f6c83;
+    --gold:#f4c95d;
+    --gold-2:#ffe08a;
+    --green:#3ddc97;
+    --red:#ff8a8a;
+    --blue:#7c8dae;
+    --radius:18px;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Liberation Sans",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--font);
+    color:var(--text);
+    background:
+      radial-gradient(900px 520px at 8% -6%, rgba(244,201,93,.13), transparent 62%),
+      radial-gradient(800px 520px at 100% 0%, rgba(61,220,151,.09), transparent 60%),
+      linear-gradient(180deg,var(--bg-2),var(--bg) 42%);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.45;
+  }
+  button,input,textarea,select{font-family:inherit}
+  button{cursor:pointer}
+  ::selection{background:rgba(244,201,93,.35)}
+
+  /* ── Top bar ─────────────────────────────── */
+  .topbar{
+    max-width:1380px;margin:0 auto;padding:16px 24px 10px;
+    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .coin{
+    width:44px;height:44px;border-radius:50%;flex:none;
+    background:radial-gradient(circle at 32% 28%,#ffe9a8,#f4c95d 55%,#c8962d);
+    color:#1a1203;display:grid;place-items:center;
+    font-weight:900;font-size:19px;letter-spacing:-.5px;
+    box-shadow:0 0 0 1px rgba(255,255,255,.25) inset, 0 8px 22px rgba(244,201,93,.25);
+  }
+  .brand-name{font-weight:900;letter-spacing:.14em;font-size:15px}
+  .brand-sub{font-size:12px;color:var(--muted);letter-spacing:.02em}
+  .top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pill{
+    font-size:12px;color:var(--muted);border:1px solid var(--line);
+    background:rgba(255,255,255,.03);border-radius:999px;padding:6px 12px;white-space:nowrap;
+  }
+  .pill b{color:var(--text);font-weight:700}
+  .pill.gold{border-color:rgba(244,201,93,.35);color:var(--gold-2);background:rgba(244,201,93,.07)}
+
+  /* ── Layout ──────────────────────────────── */
+  .shell{max-width:1380px;margin:0 auto;padding:6px 24px 52px}
+  .layout{
+    display:grid;grid-template-columns:440px minmax(0,1fr);gap:22px;align-items:start;
+  }
+  .panel{
+    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)) , var(--panel);
+    border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:0 18px 50px rgba(0,0,0,.35);
+  }
+  .controls{padding:20px 20px 18px}
+  .preview{padding:18px 20px 20px;min-width:0}
+
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px}
+  .sec-head h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0;color:var(--gold-2);font-weight:800}
+  .sec-head .hint{font-size:12px;color:var(--muted)}
+  .sec-head + .sec-head{margin-top:20px}
+  .divider{height:1px;background:var(--line);margin:18px 0 16px}
+
+  /* ── Presets ─────────────────────────────── */
+  .presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .preset{
+    text-align:left;background:rgba(255,255,255,.03);border:1px solid var(--line);
+    color:var(--text);border-radius:12px;padding:9px 11px;display:flex;gap:8px;align-items:center;
+    transition:border-color .15s, background .15s, transform .05s;
+  }
+  .preset:hover{border-color:var(--line-2);background:rgba(255,255,255,.05)}
+  .preset:active{transform:scale(.985)}
+  .preset.active{border-color:rgba(244,201,93,.55);background:rgba(244,201,93,.09)}
+  .preset .emo{font-size:18px;line-height:1}
+  .preset .pname{font-weight:700;font-size:12.5px;line-height:1.2}
+  .preset .psub{font-size:10.5px;color:var(--muted);line-height:1.25;margin-top:2px}
+
+  /* ── Fields ──────────────────────────────── */
+  .field{margin-bottom:14px}
+  .field label, .slider-top label{font-size:12.5px;color:var(--muted);font-weight:600}
+  .field input[type=text], .field input[type=email]{
+    width:100%;margin-top:6px;background:#0a1220;border:1px solid var(--line);
+    border-radius:11px;color:var(--text);padding:10px 12px;font-size:14.5px;outline:none;
+  }
+  .field input[type=text]:focus{border-color:rgba(244,201,93,.55);box-shadow:0 0 0 3px rgba(244,201,93,.12)}
+  .field-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+
+  .slider-row{margin-bottom:13px}
+  .slider-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
+  .num-wrap{display:flex;align-items:center;gap:2px;background:#0a1220;border:1px solid var(--line);border-radius:9px;padding:2px 8px}
+  .num-wrap .pre{color:var(--muted);font-size:13px;font-weight:700}
+  .num-wrap .suf{color:var(--muted);font-size:12px;font-weight:700}
+  .num-wrap input[type=number]{
+    width:74px;background:transparent;border:none;color:var(--text);font-weight:800;font-size:14px;
+    text-align:right;outline:none;padding:3px 2px;font-variant-numeric:tabular-nums;
+    -moz-appearance:textfield;appearance:textfield;
+  }
+  .num-wrap input[type=number]::-webkit-outer-spin-button,
+  .num-wrap input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin:0;display:block;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:6px;border-radius:999px;background:linear-gradient(90deg,rgba(244,201,93,.75),rgba(61,220,151,.6));
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;margin-top:-7px;
+    background:#fff;border:3px solid var(--gold);box-shadow:0 2px 10px rgba(0,0,0,.45);
+  }
+  input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:rgba(244,201,93,.6)}
+  input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--gold)}
+  input[type=range]:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:8px}
+
+  .link-btn{
+    background:none;border:none;color:var(--gold-2);font-size:12px;padding:0;text-decoration:underline;
+    text-underline-offset:3px;font-weight:600;
+  }
+  .mini-note{font-size:11.5px;color:var(--faint);margin-top:2px}
+
+  /* ── KPI tiles ───────────────────────────── */
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+  .kpi{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .kpi .k-label{font-size:10px;letter-spacing:.1em;color:var(--faint);font-weight:700}
+  .kpi .k-val{font-size:20px;font-weight:900;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+  .kpi .k-val.gold{color:var(--gold)}
+  .kpi .k-val.green{color:var(--green)}
+  .kpi .k-val.red{color:var(--red)}
+  .insight{
+    margin-top:10px;border:1px dashed rgba(244,201,93,.32);background:rgba(244,201,93,.06);
+    border-radius:12px;padding:9px 12px;font-size:12.5px;color:#e9ddb9;line-height:1.45;
+  }
+
+  /* ── Preview / tabs ──────────────────────── */
+  .tabs{display:flex;gap:6px;background:rgba(255,255,255,.03);border:1px solid var(--line);padding:4px;border-radius:13px;margin-bottom:14px}
+  .tab{
+    flex:1;background:transparent;border:none;color:var(--muted);font-weight:700;font-size:13px;
+    padding:8px 6px;border-radius:9px;white-space:nowrap;
+  }
+  .tab[aria-selected=true]{background:rgba(244,201,93,.14);color:var(--gold-2);box-shadow:inset 0 0 0 1px rgba(244,201,93,.35)}
+  .tabpane[hidden]{display:none}
+
+  .card-stage{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .card-frame{
+    position:relative;border-radius:26px;padding:0;border:none;background:transparent;line-height:0;
+    box-shadow:0 24px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.1);
+    overflow:hidden;
+  }
+  #cardCanvas{width:min(378px,82vw);height:auto;display:block;border-radius:26px}
+  .card-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:100%}
+
+  .btn{
+    border-radius:11px;border:1px solid var(--line-2);background:rgba(255,255,255,.05);color:var(--text);
+    font-weight:700;font-size:13px;padding:9px 14px;display:inline-flex;align-items:center;gap:7px;
+    transition:background .15s,border-color .15s,transform .05s;
+  }
+  .btn:hover{background:rgba(255,255,255,.09)}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{
+    background:linear-gradient(180deg,#ffe08a,#f4c95d);color:#1c1403;border-color:transparent;
+    box-shadow:0 8px 22px rgba(244,201,93,.28);
+  }
+  .btn.primary:hover{filter:brightness(1.05)}
+  .btn.ghost{background:transparent}
+  .btn.sm{font-size:12px;padding:6px 10px;border-radius:9px}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
+
+  .switchline{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+  .switch{position:relative;display:inline-flex;align-items:center;cursor:pointer;gap:8px}
+  .switch input{position:absolute;opacity:0;pointer-events:none}
+  .switch .track{width:36px;height:20px;border-radius:999px;background:#243149;position:relative;transition:background .15s;flex:none}
+  .switch .track::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+  .switch input:checked + .track{background:rgba(244,201,93,.85)}
+  .switch input:checked + .track::after{transform:translateX(16px)}
+  .switch input:focus-visible + .track{outline:2px solid var(--gold);outline-offset:2px}
+
+  /* ── Script tab ──────────────────────────── */
+  .script-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .metric{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+  .metric span{display:block;font-size:10px;letter-spacing:.1em;color:var(--faint);font-weight:700;text-transform:uppercase}
+  .metric b{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}
+  .wpm-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .wpm-row label{font-size:12px;color:var(--muted);white-space:nowrap;font-weight:600}
+  .wpm-row input{flex:1}
+  .wpm-row output{font-size:12px;color:var(--gold-2);font-weight:800;min-width:66px;text-align:right;font-variant-numeric:tabular-nums}
+  .beats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .beat{
+    display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:start;
+    background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:10px 12px;
+  }
+  .beat .t{display:flex;flex-direction:column;gap:2px}
+  .beat .t .range{font-size:11px;font-weight:800;color:var(--gold-2);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  .beat .t .lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:800}
+  .beat p{margin:0;font-size:13.5px;line-height:1.5;color:#e8edf6}
+  .script-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  .script-note{font-size:11.5px;color:var(--faint)}
+
+  /* ── Caption tab ─────────────────────────── */
+  #captionBox{
+    width:100%;min-height:300px;resize:vertical;background:#0a1220;border:1px solid var(--line);
+    border-radius:14px;color:#e8edf6;padding:14px;font-size:13.5px;line-height:1.55;outline:none;
+  }
+  #captionBox:focus{border-color:rgba(244,201,93,.5);box-shadow:0 0 0 3px rgba(244,201,93,.1)}
+  .caption-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+
+  /* ── Pricing preview ─────────────────────── */
+  .pricing{margin-top:22px;padding:20px}
+  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .price-card{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .price-card.pro{border-color:rgba(244,201,93,.4);background:linear-gradient(180deg,rgba(244,201,93,.09),rgba(244,201,93,.02))}
+  .price-card h3{margin:0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .price-card .price{font-size:32px;font-weight:900;letter-spacing:-.02em;margin:6px 0 0}
+  .price-card .price span{font-size:14px;color:var(--muted);font-weight:600}
+  .price-card .alt{font-size:12px;color:var(--gold-2);font-weight:700;margin-top:2px}
+  .price-card ul{margin:10px 0 0;padding:0 0 0 18px;font-size:12.5px;color:var(--muted);line-height:1.65}
+  .price-card li::marker{color:var(--gold)}
+  .price-card .btn{margin-top:12px;width:100%;justify-content:center}
+  .badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1c1403;background:var(--gold);border-radius:999px;padding:2px 8px;margin-bottom:4px}
+
+  footer.foot{max-width:1380px;margin:0 auto;padding:6px 24px 40px;color:var(--faint);font-size:12px;line-height:1.6}
+  footer.foot b{color:var(--muted)}
+
+  /* ── Toast ───────────────────────────────── */
+  #toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);opacity:0;pointer-events:none;
+    background:#f4c95d;color:#1b1302;font-weight:800;font-size:13px;padding:9px 16px;border-radius:999px;
+    box-shadow:0 12px 32px rgba(0,0,0,.5);transition:opacity .18s,transform .18s;z-index:50;white-space:nowrap;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ── Mobile ──────────────────────────────── */
+  @media (max-width: 980px){
+    .topbar{padding:14px 16px 8px}
+    .shell{padding:4px 14px 40px}
+    .layout{display:flex;flex-direction:column;gap:14px}
+    .preview{order:1;width:100%;padding:14px 12px 16px}
+    .controls{order:2;width:100%;padding:16px 14px 14px}
+    .pricing{order:3;width:100%;padding:16px 14px}
+    .price-grid{grid-template-columns:1fr}
+    .presets{grid-template-columns:1fr 1fr}
+    #cardCanvas{width:min(330px,84vw)}
+    .top-right .pill.optional{display:none}
+    .tabs{margin-bottom:12px}
+    .script-meta{grid-template-columns:1fr 1fr 1fr}
+    footer.foot{padding:4px 16px 34px}
+  }
+  @media (max-width: 400px){
+    .presets{grid-template-columns:1fr}
+    .kpis{grid-template-columns:1fr 1fr}
+  }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important} }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="coin" aria-hidden="true">$?</div>
+    <div>
+      <div class="brand-name">WHAT IF MONEY <span style="color:var(--gold)">·</span> CARD STUDIO</div>
+      <div class="brand-sub">Turn a money what-if into a post-ready 9:16 card, a 40-second script, and a caption.</div>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="pill optional">100% in your browser · <b>no signup, no API keys</b></span>
+    <span class="pill gold"><b>MVP PROTOTYPE</b></span>
+  </div>
+</header>
+
+<div class="shell">
+  <div class="layout">
+
+    <!-- ══════════ CONTROLS ══════════ -->
+    <section class="panel controls" aria-label="Scenario controls">
+      <div class="sec-head">
+        <h2>1 · Pick a what-if</h2>
+        <span class="hint">or build your own below</span>
+      </div>
+      <div class="presets" id="presets" role="group" aria-label="Preset scenarios"></div>
+
+      <div class="divider"></div>
+
+      <div class="sec-head">
+        <h2>2 · Tune the numbers</h2>
+        <span class="hint">results update live</span>
+      </div>
+
+      <div class="field">
+        <div class="field-foot" style="margin-top:0">
+          <label for="headline">Card headline</label>
+          <button class="link-btn" id="autoHeadlineBtn" type="button">Auto headline</button>
+        </div>
+        <input id="headline" type="text" maxlength="96" autocomplete="off" spellcheck="false"
+               aria-label="Card headline">
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-top">
+          <label for="principal">Starting amount</label>
+          <div class="num-wrap"><span class="pre">$</span><input id="principalNum" type="number" min="0" max="100000" step="100" inputmode="numeric" aria-label="Starting amount in dollars"></div>
+        </div>
+        <input id="principal" type="range" min="0" max="100000" step="100" value="0">
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-top">
+          <label for="monthly">Monthly contribution</label>
+          <div class="num-wrap"><span class="pre">$</span><input id="monthlyNum" type="number" min="0" max="3000" step="10" inputmode="numeric" aria-label="Monthly contribution in dollars"></div>
+        </div>
+        <input id="monthly" type="range" min="0" max="3000" step="10" value="150">
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-top">
+          <label for="rate">Annual return (assumed)</label>
+          <div class="num-wrap"><input id="rateNum" type="number" min="0" max="15" step="0.5" inputmode="decimal" aria-label="Annual return percent"><span class="suf">%</span></div>
+        </div>
+        <input id="rate" type="range" min="0" max="15" step="0.5" value="8">
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-top">
+          <label for="years">Time horizon</label>
+          <div class="num-wrap"><input id="yearsNum" type="number" min="1" max="50" step="1" inputmode="numeric" aria-label="Years"><span class="suf">yrs</span></div>
+        </div>
+        <input id="years" type="range" min="1" max="50" step="1" value="30">
+      </div>
+
+      <div class="slider-row" style="margin-bottom:6px">
+        <div class="slider-top">
+          <label for="infl">Inflation (for “today’s dollars”)</label>
+          <div class="num-wrap"><input id="inflNum" type="number" min="0" max="8" step="0.5" inputmode="decimal" aria-label="Inflation percent"><span class="suf">%</span></div>
+        </div>
+        <input id="infl" type="range" min="0" max="8" step="0.5" value="2.5">
+      </div>
+      <div class="mini-note">Compounded monthly · contributions at the end of each month · estimates only, not financial advice.</div>
+
+      <div class="divider"></div>
+
+      <div class="sec-head">
+        <h2>Result</h2>
+        <span class="hint" id="resultYearsHint">30 years</span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="k-label">FINAL BALANCE</div><div class="k-val gold" id="kpiFinal">$0</div></div>
+        <div class="kpi"><div class="k-label">YOU PUT IN</div><div class="k-val" id="kpiIn">$0</div></div>
+        <div class="kpi"><div class="k-label" id="kpiGrowthLabel">INTEREST EARNED</div><div class="k-val green" id="kpiGrowth">$0</div></div>
+        <div class="kpi"><div class="k-label">IN TODAY’S DOLLARS</div><div class="k-val" id="kpiReal">$0</div></div>
+      </div>
+      <div class="insight" id="insight" aria-live="polite"></div>
+    </section>
+
+    <!-- ══════════ PREVIEW ══════════ -->
+    <section class="panel preview" aria-label="Output preview">
+      <div class="tabs" role="tablist" aria-label="Output type">
+        <button class="tab" role="tab" id="tab-card" aria-controls="pane-card" aria-selected="true" data-tab="card">📱 9:16 Card</button>
+        <button class="tab" role="tab" id="tab-script" aria-controls="pane-script" aria-selected="false" data-tab="script">🎬 40s Reel Script</button>
+        <button class="tab" role="tab" id="tab-caption" aria-controls="pane-caption" aria-selected="false" data-tab="caption">✍️ Caption &amp; CTA</button>
+      </div>
+
+      <!-- CARD -->
+      <div class="tabpane" id="pane-card" role="tabpanel" aria-labelledby="tab-card">
+        <div class="card-stage">
+          <div class="card-frame">
+            <canvas id="cardCanvas" width="1080" height="1920" aria-label="9:16 what-if card preview"></canvas>
+          </div>
+          <div class="switchline">
+            <label class="switch">
+              <input type="checkbox" id="proToggle">
+              <span class="track"></span>
+              <span>Pro preview: remove watermark &amp; add your handle</span>
+            </label>
+          </div>
+          <div class="card-actions">
+            <button class="btn primary" id="downloadBtn" type="button">⬇ Download PNG · 1080×1920</button>
+            <button class="btn" id="copySummaryBtn" type="button">📋 Copy card text</button>
+          </div>
+          <div class="mini-note" style="text-align:center;max-width:520px">
+            Safe-zone aware: headline, number, chart and disclaimer sit in the middle band that TikTok / Reels / Shorts UI does not cover.
+            Free exports keep a small “Made with WhatIfMoney” line; Pro removes it.
+          </div>
+        </div>
+      </div>
+
+      <!-- SCRIPT -->
+      <div class="tabpane" id="pane-script" role="tabpanel" aria-labelledby="tab-script" hidden>
+        <div class="script-meta">
+          <div class="metric"><span>Words</span><b id="wordCount">0</b></div>
+          <div class="metric"><span>Est. runtime</span><b id="runtime">0.0s</b></div>
+          <div class="metric"><span>Sweet spot</span><b>30–45s</b></div>
+        </div>
+        <div class="wpm-row">
+          <label for="wpm">Speaking pace</label>
+          <input id="wpm" type="range" min="110" max="220" step="5" value="160">
+          <output id="wpmOut">160 WPM</output>
+        </div>
+        <ol class="beats" id="beats"></ol>
+        <div class="script-foot">
+          <button class="btn primary sm" id="copyScriptBtn" type="button">📋 Copy full script</button>
+          <span class="script-note">Beat timings are word-count estimates at your chosen pace — re-time to your real voiceover.</span>
+        </div>
+      </div>
+
+      <!-- CAPTION -->
+      <div class="tabpane" id="pane-caption" role="tabpanel" aria-labelledby="tab-caption" hidden>
+        <textarea id="captionBox" spellcheck="false" aria-label="Caption text"></textarea>
+        <div class="caption-foot">
+          <button class="btn primary sm" id="copyCaptionBtn" type="button">📋 Copy caption</button>
+          <button class="btn sm" id="resetCaptionBtn" type="button">↺ Regenerate from numbers</button>
+          <span class="script-note">Edit freely — the copy button copies exactly what’s in the box.</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════════ PRICING PREVIEW ══════════ -->
+  <section class="panel pricing" aria-label="Pricing preview">
+    <div class="sec-head">
+      <h2>Monetization preview</h2>
+      <span class="hint">Shown in-product · checkout is NOT connected in this MVP</span>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <ul>
+          <li>All 6 presets + custom numbers</li>
+          <li>9:16 PNG card with “Made with WhatIfMoney” line</li>
+          <li>40-second script + beat timings</li>
+          <li>Caption, hashtags, copy-to-clipboard</li>
+        </ul>
+      </div>
+      <div class="price-card pro">
+        <span class="badge">Launch plan</span>
+        <h3>Pro</h3>
+        <div class="price">$5<span>/month</span></div>
+        <div class="alt">or $19 one-time “Founder’s Pass” for the first 100 buyers</div>
+        <ul>
+          <li>Watermark removed · your @handle on every card</li>
+          <li>Custom brand color + 3 extra card templates (v1.1)</li>
+          <li>4:5 and 1:1 export sizes + saved scenarios (v1.1)</li>
+          <li>“Script pack”: 5 alternate hooks per scenario (v1.2)</li>
+        </ul>
+        <button class="btn" type="button" disabled title="Prototype: payments are not connected">Checkout not connected (prototype)</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="foot">
+  <b>What If Money · Card Studio</b> — MVP prototype. Static single-file web app: no server, no accounts, no API keys, no data leaves your browser.
+  Estimates assume a fixed annual return compounded monthly and are for education only — not financial advice.
+  Built for the <b>@whatif.money_</b> / <b>@omega.ai_</b> funnel on 2026-12-23.
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ════════════════ Constants & helpers ════════════════ */
+  const FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", "Liberation Sans", Arial, sans-serif';
+  const NF = new Intl.NumberFormat('en-US');
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+  const money = (v) => (v < 0 ? '-$' : '$') + NF.format(Math.round(Math.abs(v)));
+  function moneyK(v){
+    const a = Math.abs(v);
+    if (a >= 1000000) return '$' + (v / 1000000).toFixed(a >= 10000000 ? 1 : 2).replace(/\.?0+$/, '') + 'M';
+    if (a >= 1000) return '$' + Math.round(v / 1000) + 'k';
+    return '$' + Math.round(v);
+  }
+  function fmtClock(sec){
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60 + 1e-6);
+    return m + ':' + String(s).padStart(2, '0');
+  }
+  const wordsOf = (t) => t.trim().split(/\s+/).filter(Boolean).length;
+  const yr = (n) => n + (n === 1 ? ' year' : ' years');
+
+  /* ════════════════ State ════════════════ */
+  const PRESETS = [
+    { id:'coffee', emoji:'☕', name:'$5/day coffee habit', sub:'$150/mo · 30 yrs · 8%',
+      principal:0, monthly:150, rate:8, years:30, infl:2.5,
+      headline:'What if you invested your $5-a-day coffee habit for 30 years?' },
+    { id:'sp500', emoji:'💸', name:'$100 a month', sub:'30 yrs · 8%',
+      principal:0, monthly:100, rate:8, years:30, infl:2.5 },
+    { id:'wait', emoji:'🕰️', name:'Wait 10 years', sub:'$200/mo · 30 vs 20 yrs',
+      principal:0, monthly:200, rate:8, years:30, infl:2.5,
+      headline:'What if you waited 10 years to start investing $200 a month?' },
+    { id:'subs', emoji:'📱', name:'Subscription creep', sub:'$50/mo · 20 yrs · 8%',
+      principal:0, monthly:50, rate:8, years:20, infl:2.5,
+      headline:'What if you invested $50 a month instead of paying for subscriptions?' },
+    { id:'headstart', emoji:'🏠', name:'$10k head start', sub:'+$100/mo · 25 yrs · 7%',
+      principal:10000, monthly:100, rate:7, years:25, infl:2.5 },
+    { id:'mattress', emoji:'🔥', name:'Cash under the mattress', sub:'$100k · 30 yrs · 0% return, 3% inflation',
+      principal:100000, monthly:0, rate:0, years:30, infl:3,
+      headline:'What if you kept $100,000 in cash for 30 years?' }
+  ];
+
+  const FIELDS = {
+    principal:{ min:0, max:100000, step:100, dec:0 },
+    monthly:  { min:0, max:3000,   step:10,  dec:0 },
+    rate:     { min:0, max:15,     step:0.5, dec:1 },
+    years:    { min:1, max:50,     step:1,   dec:0 },
+    infl:     { min:0, max:8,      step:0.5, dec:1 }
+  };
+
+  const state = {
+    presetId:'coffee',
+    principal:0, monthly:150, rate:8, years:30, infl:2.5,
+    headline:'What if you invested your $5-a-day coffee habit for 30 years?', headlineCustom:true,
+    handle:'@whatif.money_',
+    wpm:160, proPreview:false, tab:'card'
+  };
+  let captionEdited = false;
+
+  /* ════════════════ Math model ════════════════ */
+  function compute(s){
+    const P = s.principal, C = s.monthly, years = s.years, infl = s.infl;
+    const r = s.rate / 100 / 12;
+    const n = Math.round(years * 12);
+    const balAt = (m) => r === 0 ? P + C * m : P * Math.pow(1 + r, m) + C * (Math.pow(1 + r, m) - 1) / r;
+
+    const fv = balAt(n);
+    const contributed = P + C * n;
+    const interest = fv - contributed;
+    const real = fv / Math.pow(1 + infl / 100, years);
+
+    let crossoverMonth = null;
+    for (let m = 1; m <= n; m++){
+      const b = balAt(m), c = P + C * m;
+      if (c > 0 && (b - c) >= c){ crossoverMonth = m; break; }
+    }
+    const crossoverYear = crossoverMonth ? crossoverMonth / 12 : null;
+
+    let fvWait = null, waitLoss = null;
+    if (years > 10){
+      const m2 = n - 120;
+      fvWait = r === 0 ? P + C * m2 : P * Math.pow(1 + r, m2) + C * (Math.pow(1 + r, m2) - 1) / r;
+      waitLoss = fv - fvWait;
+    }
+
+    const series = [];
+    for (let yr = 0; yr <= years; yr++){
+      const m = yr * 12;
+      series.push({ year: yr, total: balAt(m), contributed: P + C * m });
+    }
+
+    const doubling = s.rate > 0 ? Math.log(2) / Math.log(1 + s.rate / 100) : null;
+    const multiple = contributed > 0 ? fv / contributed : 0;
+
+    return { P, C, years, infl, rate:s.rate, fv, contributed, interest, real,
+             crossoverYear, crossoverMonth, fvWait, waitLoss, series, doubling, multiple };
+  }
+
+  function autoHeadline(s){
+    const P = s.principal, C = s.monthly, y = s.years;
+    if (P > 0 && C > 0) return 'What if you started with ' + money(P) + ' and added ' + money(C) + ' a month for ' + yr(y) + '?';
+    if (P > 0 && C === 0){
+      if (s.rate === 0) return 'What if you kept ' + money(P) + ' in cash for ' + yr(y) + '?';
+      return 'What if you let ' + money(P) + ' sit for ' + yr(y) + '?';
+    }
+    if (C > 0) return 'What if you invested ' + money(C) + ' a month for ' + yr(y) + '?';
+    return 'What if you saved for ' + yr(y) + '?';
+  }
+  const currentHeadline = (s) => (s.headline.trim() || autoHeadline(s));
+
+  /* ════════════════ Script & caption builders ════════════════ */
+  function buildBeats(d, s){
+    const head = currentHeadline(s).trim();
+    const fv = money(d.fv), contributed = money(d.contributed), interest = money(d.interest);
+    const beats = [];
+
+    // 1 — Hook
+    let hook;
+    if (d.rate === 0 && d.C === 0) hook = head + ' ' + money(d.real) + ' in buying power — that’s all that’s left.';
+    else hook = head + ' ' + fv + '.';
+    beats.push({ label:'Hook', text: hook });
+
+    // 2 — Stakes
+    if (d.P > 0 && d.C > 0) beats.push({ label:'Stakes', text:'Start with ' + money(d.P) + ' and add ' + money(d.C) + ' a month for ' + yr(d.years) + '. Out of pocket: ' + contributed + '.' });
+    else if (d.C > 0) beats.push({ label:'Stakes', text:'Over ' + yr(d.years) + ', you’d only put in ' + contributed + ' of your own money.' });
+    else if (d.rate === 0) beats.push({ label:'Stakes', text:'You put in ' + contributed + ' once, and it just sits there.' });
+    else beats.push({ label:'Stakes', text:'You put in ' + contributed + ' once — and never touch it again.' });
+
+    // 3 — The math
+    if (d.rate > 0) beats.push({ label:'The math', text:'At ' + d.rate + '% a year, compounded monthly, it becomes ' + fv + '. That’s ' + interest + ' of growth you never deposited.' });
+    else beats.push({ label:'The math', text:'At ' + d.infl + '% inflation, prices climb every year. After ' + yr(d.years) + ' it buys what ' + money(d.real) + ' buys today — ' + money(d.contributed - d.real) + ' of buying power, gone.' });
+
+    // 4 — Twist
+    if (d.waitLoss !== null && d.waitLoss > 1) beats.push({ label:'Twist', text:'Wait 10 years to start and you’d end up with ' + money(d.fvWait) + ' instead — ' + money(d.waitLoss) + ' less.' });
+    else if (d.crossoverYear) beats.push({ label:'Twist', text:'By year ' + Math.ceil(d.crossoverYear) + ', the interest you earn is bigger than everything you’ve put in.' });
+    else beats.push({ label:'Twist', text:'Same ' + contributed + '. Same ' + yr(d.years) + '. The only difference is time.' });
+
+    // 5 — Payoff + CTA
+    beats.push({ label:'Payoff', text:'Same money. Same habit. Just time. Follow ' + s.handle + ' for the next money what-if. Not financial advice.' });
+
+    return beats;
+  }
+
+  function timeBeats(beats, wpm){
+    let t = 0;
+    const timed = beats.map((b) => {
+      const words = wordsOf(b.text);
+      const dur = words / wpm * 60;
+      const item = { label:b.label, text:b.text, start:t, end:t + dur, words };
+      t += dur;
+      return item;
+    });
+    return { timed, total:t, words: timed.reduce((a, b) => a + b.words, 0) };
+  }
+
+  function buildCaption(d, s){
+    const head = currentHeadline(s).trim();
+    const lines = [];
+    lines.push(head + ' 💸');
+    lines.push('');
+    lines.push('You put in: ' + money(d.contributed));
+    lines.push('You’d have: ' + money(d.fv));
+    if (d.interest > 0.5) lines.push('Growth you never deposited: ' + money(d.interest));
+    if (d.rate === 0 && d.infl > 0) lines.push('Buying power after ' + yr(d.years) + ': ' + money(d.real));
+    else lines.push('In today’s dollars: ' + money(d.real));
+    if (d.waitLoss !== null && d.waitLoss > 1) lines.push('Wait 10 years to start → ' + money(d.waitLoss) + ' less.');
+    lines.push('');
+    lines.push('Not financial advice. Assumes a steady ' + d.rate + '% a year, compounded monthly.');
+    lines.push('Follow ' + s.handle + ' for a new money what-if every day.');
+    lines.push('');
+    lines.push('#whatifmoney #compoundinterest #personalfinance #investing #moneytips #financialliteracy');
+    return lines.join('\n');
+  }
+
+  function buildSummaryText(d, s){
+    const head = currentHeadline(s).trim();
+    const bits = ['You put in ' + money(d.contributed) + ' → ' + money(d.fv)];
+    if (d.rate > 0) bits.push('at ' + d.rate + '%/yr for ' + yr(d.years) + ' (compounded monthly)');
+    else bits.push('after ' + yr(d.years) + ' in cash (' + d.infl + '% inflation)');
+    let out = head + '\n' + bits.join(' ') + '.';
+    out += '\nGrowth: ' + money(d.interest) + ' · Today’s dollars: ' + money(d.real) + '.';
+    if (d.waitLoss !== null && d.waitLoss > 1) out += '\nWait 10 years to start → ' + money(d.waitLoss) + ' less.';
+    out += '\nEstimates only — not financial advice.';
+    return out;
+  }
+
+  /* ════════════════ Canvas card painter ════════════════ */
+  const cv = $('cardCanvas');
+  const ctx = cv.getContext('2d');
+  const W = 1080, H = 1920;
+
+  function rr(c, x, y, w, h, r){
+    if (c.roundRect){
+      c.beginPath(); c.roundRect(x, y, w, h, r);
+    } else {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+  }
+  function ls(c, px){ if ('letterSpacing' in c) c.letterSpacing = px + 'px'; }
+
+  function wrapText(c, text, maxW){
+    const words = text.split(/\s+/).filter(Boolean);
+    const lines = [];
+    let cur = '';
+    for (const w of words){
+      const t = cur ? cur + ' ' + w : w;
+      if (!cur || c.measureText(t).width <= maxW) cur = t;
+      else { lines.push(cur); cur = w; }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function fitHeadline(c, text){
+    for (const size of [82, 76, 70, 64, 58, 52]){
+      c.font = '800 ' + size + 'px ' + FONT;
+      ls(c, '-1px');
+      const lines = wrapText(c, text, 816);
+      if (lines.length <= 3) return { size, lines, lh: Math.round(size * 1.17) };
+    }
+    c.font = '800 52px ' + FONT;
+    const lines = wrapText(c, text, 816).slice(0, 3);
+    if (wrapText(c, text, 816).length > 3){
+      lines[2] = lines[2].replace(/\s*\S*$/, '') + '…';
+    }
+    return { size: 52, lines, lh: 61 };
+  }
+
+  function drawCard(){
+    const s = state;
+    const d = compute(s);
+    const c = ctx;
+    c.save();
+    c.clearRect(0, 0, W, H);
+
+    /* Background */
+    const bg = c.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#0b1526');
+    bg.addColorStop(0.5, '#0a1322');
+    bg.addColorStop(1, '#060a13');
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+
+    let g1 = c.createRadialGradient(120, 90, 0, 120, 90, 880);
+    g1.addColorStop(0, 'rgba(244,201,93,.22)');
+    g1.addColorStop(0.55, 'rgba(244,201,93,.05)');
+    g1.addColorStop(1, 'rgba(244,201,93,0)');
+    c.fillStyle = g1; c.fillRect(0, 0, W, H);
+
+    let g2 = c.createRadialGradient(1020, 1800, 0, 1020, 1800, 760);
+    g2.addColorStop(0, 'rgba(61,220,151,.15)');
+    g2.addColorStop(1, 'rgba(61,220,151,0)');
+    c.fillStyle = g2; c.fillRect(0, 0, W, H);
+
+    /* Subtle grid */
+    c.strokeStyle = 'rgba(255,255,255,.035)';
+    c.lineWidth = 1;
+    for (let y = 120; y < H; y += 120){ c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+    for (let x = 120; x < W; x += 120){ c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+
+    /* Brand row (y ≈ 250) */
+    const coinX = 116, coinY = 272;
+    const cg = c.createRadialGradient(coinX - 10, coinY - 10, 2, coinX, coinY, 34);
+    cg.addColorStop(0, '#ffe9a8'); cg.addColorStop(0.6, '#f4c95d'); cg.addColorStop(1, '#b8882a');
+    c.beginPath(); c.arc(coinX, coinY, 30, 0, Math.PI * 2); c.fillStyle = cg; c.fill();
+    c.fillStyle = '#1b1303';
+    c.font = '900 26px ' + FONT; c.textAlign = 'center'; c.textBaseline = 'middle';
+    ls(c, '-1px');
+    c.fillText('$?', coinX, coinY + 2);
+    c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+    c.font = '800 30px ' + FONT;
+    ls(c, '4px');
+    c.fillStyle = '#f4c95d';
+    c.fillText('WHAT IF MONEY', 162, 284);
+
+    c.font = '700 21px ' + FONT;
+    ls(c, '3px');
+    c.fillStyle = 'rgba(141,154,177,.9)';
+    c.textAlign = 'right';
+    c.fillText('CARD STUDIO', 900, 282);
+    c.textAlign = 'left';
+    ls(c, '0px');
+
+    /* Headline — bottom-anchored so it always clears the result label */
+    const head = fitHeadline(c, currentHeadline(s));
+    c.fillStyle = '#f5f8fd';
+    c.textBaseline = 'alphabetic';
+    const headLastBaseline = 632;
+    let hy = headLastBaseline - (head.lines.length - 1) * head.lh;
+    for (const line of head.lines){
+      c.fillText(line, 84, hy);
+      hy += head.lh;
+    }
+    ls(c, '0px');
+
+    /* Big number block */
+    const labelY = 686;
+    c.font = '700 27px ' + FONT;
+    ls(c, '5px');
+    c.fillStyle = '#8fa0bd';
+    c.fillText('YOU’D HAVE', 84, labelY);
+    ls(c, '0px');
+
+    const bigStr = money(d.fv);
+    let bigSize = 172;
+    do { c.font = '900 ' + bigSize + 'px ' + FONT; if (c.measureText(bigStr).width <= 816) break; bigSize -= 6; } while (bigSize > 80);
+    const numGrad = c.createLinearGradient(0, labelY + 30, 0, labelY + 210);
+    numGrad.addColorStop(0, '#ffe7a0');
+    numGrad.addColorStop(0.55, '#f4c95d');
+    numGrad.addColorStop(1, '#e0ad3d');
+    c.fillStyle = numGrad;
+    c.shadowColor = 'rgba(244,201,93,.30)';
+    c.shadowBlur = 42;
+    c.fillText(bigStr, 84, 852);
+    c.shadowBlur = 0;
+
+    /* Sub line */
+    c.font = '600 32px ' + FONT;
+    c.fillStyle = '#9aa7bf';
+    const sub = d.rate > 0
+      ? 'in ' + yr(d.years) + ' at ' + d.rate + '% a year, compounded monthly'
+      : 'after ' + yr(d.years) + ' in cash · ' + d.infl + '% inflation';
+    c.fillText(sub, 84, 912);
+
+    /* Stat chips */
+    function chip(x, y, w, h, label, value, color){
+      rr(c, x, y, w, h, 22);
+      c.fillStyle = 'rgba(255,255,255,.055)';
+      c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.10)';
+      c.lineWidth = 2; c.stroke();
+      c.font = '700 21px ' + FONT; ls(c, '2.5px');
+      c.fillStyle = '#8fa0bd';
+      c.fillText(label, x + 24, y + 40);
+      ls(c, '0px');
+      c.font = '800 42px ' + FONT;
+      let vs = 42;
+      while (c.measureText(value).width > w - 48 && vs > 22){ vs -= 2; c.font = '800 ' + vs + 'px ' + FONT; }
+      c.fillStyle = color;
+      c.fillText(value, x + 24, y + 90);
+    }
+    chip(84, 952, 396, 106, 'YOU PUT IN', money(d.contributed), '#f5f8fd');
+    if (d.interest > 0.5){
+      chip(500, 952, 384, 106, 'INTEREST / GROWTH', money(d.interest), '#3ddc97');
+    } else if (d.rate === 0 && d.contributed - d.real > 0.5){
+      chip(500, 952, 384, 106, 'BUYING POWER LOST', money(d.contributed - d.real), '#ff8a8a');
+    } else {
+      chip(500, 952, 384, 106, 'INTEREST / GROWTH', money(d.interest), '#3ddc97');
+    }
+
+    /* Chart (x 84..884, y 1112..1382) */
+    const ch = { x: 84, y: 1116, w: 800, h: 262 };
+    const maxVal = Math.max(d.fv, d.contributed, 1);
+    const nPts = d.series.length;
+    const px = (i) => ch.x + ch.w * (i / Math.max(1, nPts - 1));
+    const py = (v) => ch.y + ch.h - (ch.h * 0.94) * (v / maxVal);
+
+    /* grid lines */
+    c.strokeStyle = 'rgba(255,255,255,.055)';
+    c.lineWidth = 1.5;
+    for (let k = 0; k <= 4; k++){
+      const gy = ch.y + ch.h - (ch.h * 0.94) * (k / 4);
+      c.beginPath(); c.moveTo(ch.x, gy); c.lineTo(ch.x + ch.w, gy); c.stroke();
+    }
+    /* baseline */
+    c.strokeStyle = 'rgba(255,255,255,.14)';
+    c.beginPath(); c.moveTo(ch.x, ch.y + ch.h); c.lineTo(ch.x + ch.w, ch.y + ch.h); c.stroke();
+
+    /* contributions area (slate) */
+    c.beginPath();
+    c.moveTo(px(0), ch.y + ch.h);
+    d.series.forEach((p, i) => c.lineTo(px(i), py(Math.min(p.contributed, maxVal))));
+    c.lineTo(px(nPts - 1), ch.y + ch.h);
+    c.closePath();
+    c.fillStyle = 'rgba(124,141,174,.28)';
+    c.fill();
+
+    /* total area (green gradient) */
+    const areaGrad = c.createLinearGradient(0, ch.y, 0, ch.y + ch.h);
+    areaGrad.addColorStop(0, 'rgba(61,220,151,.34)');
+    areaGrad.addColorStop(1, 'rgba(61,220,151,.02)');
+    c.beginPath();
+    c.moveTo(px(0), ch.y + ch.h);
+    d.series.forEach((p, i) => c.lineTo(px(i), py(p.total)));
+    c.lineTo(px(nPts - 1), ch.y + ch.h);
+    c.closePath();
+    c.fillStyle = areaGrad;
+    c.fill();
+
+    /* contributions line */
+    c.beginPath();
+    d.series.forEach((p, i) => { const X = px(i), Y = py(Math.min(p.contributed, maxVal)); if (i === 0) c.moveTo(X, Y); else c.lineTo(X, Y); });
+    c.strokeStyle = '#8798ba';
+    c.lineWidth = 4;
+    c.lineJoin = 'round'; c.lineCap = 'round';
+    c.stroke();
+
+    /* total line */
+    c.beginPath();
+    d.series.forEach((p, i) => { const X = px(i), Y = py(p.total); if (i === 0) c.moveTo(X, Y); else c.lineTo(X, Y); });
+    c.strokeStyle = '#3ddc97';
+    c.lineWidth = 6;
+    c.lineJoin = 'round'; c.lineCap = 'round';
+    c.shadowColor = 'rgba(61,220,151,.55)';
+    c.shadowBlur = 18;
+    c.stroke();
+    c.shadowBlur = 0;
+
+    /* end dot */
+    const endX = px(nPts - 1), endY = py(d.fv);
+    c.beginPath(); c.arc(endX, endY, 22, 0, Math.PI * 2);
+    c.fillStyle = 'rgba(61,220,151,.22)'; c.fill();
+    c.beginPath(); c.arc(endX, endY, 11, 0, Math.PI * 2);
+    c.fillStyle = '#3ddc97'; c.fill();
+    c.beginPath(); c.arc(endX, endY, 4.5, 0, Math.PI * 2);
+    c.fillStyle = '#08121f'; c.fill();
+
+    /* end label */
+    c.font = '800 30px ' + FONT;
+    c.textAlign = 'right';
+    c.fillStyle = '#eafff5';
+    const labelYPos = Math.max(ch.y - 14, endY - 26);
+    c.fillText(moneyK(d.fv), endX - 10, labelYPos);
+    c.textAlign = 'left';
+
+    /* legend */
+    const legY = 1092;
+    c.font = '600 23px ' + FONT;
+    c.fillStyle = '#93a2ba';
+    let lx = 84;
+    rr(c, lx, legY - 17, 20, 20, 5); c.fillStyle = '#3ddc97'; c.fill();
+    lx += 30;
+    c.fillText('Grows to ' + moneyK(d.fv), lx, legY);
+    lx += c.measureText('Grows to ' + moneyK(d.fv)).width + 34;
+    rr(c, lx, legY - 17, 20, 20, 5); c.fillStyle = '#8798ba'; c.fill();
+    lx += 30;
+    c.fillText('You put in ' + moneyK(d.contributed), lx, legY);
+
+    /* x axis labels */
+    c.font = '600 21px ' + FONT;
+    c.fillStyle = 'rgba(141,154,177,.85)';
+    ls(c, '1.5px');
+    c.fillText('YEAR 0', 84, 1418);
+    c.textAlign = 'right';
+    c.fillText('YEAR ' + d.years, 884, 1418);
+    c.textAlign = 'left';
+    ls(c, '0px');
+
+    /* Callout bar */
+    const call = { x:84, y:1448, w:800, h:74 };
+    let callText;
+    if (d.waitLoss !== null && d.waitLoss > 1) callText = 'WAIT 10 YEARS  →  ' + money(d.waitLoss) + ' LESS';
+    else if (d.crossoverYear) callText = 'INTEREST BEATS YOUR DEPOSITS IN YEAR ' + Math.ceil(d.crossoverYear);
+    else if (d.rate === 0) callText = 'INFLATION AT ' + d.infl + '%  →  BUYS WHAT ' + money(d.real) + ' BUYS TODAY';
+    else callText = yr(d.years).toUpperCase() + ' AT ' + d.rate + '% A YEAR';
+
+    rr(c, call.x, call.y, call.w, call.h, 22);
+    c.fillStyle = 'rgba(244,201,93,.10)'; c.fill();
+    c.strokeStyle = 'rgba(244,201,93,.48)'; c.lineWidth = 2; c.stroke();
+    let cSize = 32;
+    do { c.font = '800 ' + cSize + 'px ' + FONT; if (c.measureText(callText).width <= call.w - 56) break; cSize -= 2; } while (cSize > 18);
+    c.fillStyle = '#ffe08a';
+    c.textBaseline = 'middle';
+    c.fillText(callText, call.x + 28, call.y + call.h / 2 + 1);
+    c.textBaseline = 'alphabetic';
+
+    /* Footer */
+    c.font = '600 21px ' + FONT;
+    c.fillStyle = 'rgba(141,154,177,.92)';
+    const foot1 = 'Today’s dollars: ' + money(d.real) + '  ·  Assumes ' + d.rate + '%/yr compounded monthly  ·  Not financial advice';
+    let f1Size = 21;
+    do { c.font = '600 ' + f1Size + 'px ' + FONT; if (c.measureText(foot1).width <= 816) break; f1Size -= 1; } while (f1Size > 14);
+    c.fillText(foot1, 84, 1562);
+
+    c.font = '600 21px ' + FONT;
+    const handle = s.handle.trim() || '@whatif.money_';
+    c.fillStyle = '#f4c95d';
+    c.fillText(handle, 84, 1598);
+    const hw = c.measureText(handle).width;
+    if (!s.proPreview){
+      c.fillStyle = 'rgba(141,154,177,.75)';
+      c.fillText('  ·  Made with WhatIfMoney Card Studio', 84 + hw, 1598);
+    } else {
+      c.fillStyle = 'rgba(141,154,177,.55)';
+      c.fillText('  ·  whatifmoney.studio', 84 + hw, 1598);
+    }
+
+    /* Decorative coin rings in the lower band (the area platform UI sits over) */
+    c.save();
+    c.strokeStyle = 'rgba(244,201,93,.08)';
+    c.lineWidth = 3;
+    [300, 228].forEach((rad) => {
+      c.beginPath(); c.arc(910, 1790, rad, 0, Math.PI * 2); c.stroke();
+    });
+    c.font = '900 190px ' + FONT;
+    c.fillStyle = 'rgba(244,201,93,.055)';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText('$?', 910, 1800);
+    c.restore();
+
+    c.restore();
+  }
+
+  /* ════════════════ DOM wiring ════════════════ */
+  const presetsEl = $('presets');
+  PRESETS.forEach((p) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'preset';
+    b.dataset.preset = p.id;
+    b.innerHTML = '<span class="emo" aria-hidden="true">' + p.emoji + '</span><span><span class="pname">' + p.name + '</span><br><span class="psub">' + p.sub + '</span></span>';
+    b.addEventListener('click', () => applyPreset(p.id));
+    presetsEl.appendChild(b);
+  });
+
+  function setActivePresetUI(){
+    presetsEl.querySelectorAll('.preset').forEach((b) => {
+      b.classList.toggle('active', b.dataset.preset === state.presetId);
+      b.setAttribute('aria-pressed', b.dataset.preset === state.presetId ? 'true' : 'false');
+    });
+  }
+
+  function applyPreset(id){
+    const p = PRESETS.find((x) => x.id === id);
+    if (!p) return;
+    state.presetId = id;
+    state.principal = p.principal; state.monthly = p.monthly;
+    state.rate = p.rate; state.years = p.years; state.infl = p.infl;
+    if (p.headline){ state.headline = p.headline; state.headlineCustom = true; }
+    else { state.headline = autoHeadline(state); state.headlineCustom = false; }
+    captionEdited = false;
+    syncControlsFromState();
+    setActivePresetUI();
+    render();
+  }
+
+  function pad(n){ return n === 10 ? '10' : String(n); }
+
+  function syncControlsFromState(){
+    $('headline').value = state.headline;
+    for (const key of Object.keys(FIELDS)){
+      const f = FIELDS[key];
+      const r = $(key), n = $(key + 'Num');
+      r.value = state[key];
+      n.value = f.dec ? Number(state[key]).toFixed(f.dec).replace(/\.0$/, '') : state[key];
+    }
+    $('wpm').value = state.wpm;
+    $('wpmOut').textContent = state.wpm + ' WPM';
+    $('proToggle').checked = state.proPreview;
+  }
+
+  function onStateChanged(opts){
+    opts = opts || {};
+    if (!opts.keepHeadline && !state.headlineCustom){
+      state.headline = autoHeadline(state);
+      $('headline').value = state.headline;
+    }
+    captionEdited = false;
+    render();
+  }
+
+  // Sliders
+  for (const key of Object.keys(FIELDS)){
+    const f = FIELDS[key];
+    const r = $(key), n = $(key + 'Num');
+    r.addEventListener('input', () => {
+      state[key] = parseFloat(r.value);
+      n.value = f.dec ? Number(state[key]).toFixed(f.dec).replace(/\.0$/, '') : state[key];
+      onStateChanged();
+    });
+    n.addEventListener('input', () => {
+      const v = parseFloat(n.value);
+      if (Number.isNaN(v)) return;
+      state[key] = clamp(v, f.min, f.max);
+      r.value = state[key];
+      onStateChanged();
+    });
+    n.addEventListener('blur', () => {
+      n.value = f.dec ? Number(state[key]).toFixed(f.dec).replace(/\.0$/, '') : state[key];
+    });
+  }
+
+  $('headline').addEventListener('input', (e) => {
+    state.headline = e.target.value;
+    state.headlineCustom = true;
+    captionEdited = false;
+    render();
+  });
+  $('autoHeadlineBtn').addEventListener('click', () => {
+    state.headlineCustom = false;
+    state.headline = autoHeadline(state);
+    $('headline').value = state.headline;
+    captionEdited = false;
+    render();
+  });
+  $('wpm').addEventListener('input', (e) => {
+    state.wpm = parseInt(e.target.value, 10);
+    $('wpmOut').textContent = state.wpm + ' WPM';
+    renderScriptOnly();
+  });
+  $('proToggle').addEventListener('change', (e) => {
+    state.proPreview = e.target.checked;
+    drawCard();
+  });
+
+  // Tabs
+  document.querySelectorAll('.tab').forEach((t) => {
+    t.addEventListener('click', () => switchTab(t.dataset.tab));
+  });
+  function switchTab(name){
+    state.tab = name;
+    document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', t.dataset.tab === name ? 'true' : 'false'));
+    ['card', 'script', 'caption'].forEach((k) => { $('pane-' + k).hidden = (k !== name); });
+    if (name === 'card') drawCard();
+  }
+
+  // Copy helpers
+  let toastTimer = null;
+  function toast(msg){
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+  async function copyText(text){
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (err) { /* fall through to legacy path */ }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (err){ return false; }
+  }
+
+  $('copySummaryBtn').addEventListener('click', async () => {
+    const ok = await copyText(buildSummaryText(compute(state), state));
+    toast(ok ? 'Card text copied ✓' : 'Copy blocked — select the text manually');
+  });
+  $('copyScriptBtn').addEventListener('click', async () => {
+    const d = compute(state);
+    const tb = timeBeats(buildBeats(d, state), state.wpm);
+    const text = tb.timed.map((b) => '[' + b.label.toUpperCase() + ' ' + fmtClock(b.start) + '–' + fmtClock(b.end) + '] ' + b.text).join('\n\n');
+    const ok = await copyText(text);
+    toast(ok ? 'Full script copied ✓' : 'Copy blocked — select the text manually');
+  });
+  $('copyCaptionBtn').addEventListener('click', async () => {
+    const ok = await copyText($('captionBox').value);
+    toast(ok ? 'Caption copied ✓' : 'Copy blocked — select the text manually');
+  });
+  $('resetCaptionBtn').addEventListener('click', () => {
+    captionEdited = false;
+    $('captionBox').value = buildCaption(compute(state), state);
+    toast('Caption regenerated from numbers');
+  });
+  $('captionBox').addEventListener('input', () => { captionEdited = true; });
+
+  // Download PNG
+  $('downloadBtn').addEventListener('click', () => {
+    drawCard();
+    cv.toBlob((blob) => {
+      if (!blob){ toast('Export failed — try again'); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'whatif-card-' + state.years + 'y.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      toast('Card exported · 1080×1920 PNG');
+    }, 'image/png');
+  });
+
+  /* ════════════════ Render ════════════════ */
+  function renderKpis(d){
+    $('kpiFinal').textContent = money(d.fv);
+    $('kpiIn').textContent = money(d.contributed);
+    $('kpiReal').textContent = money(d.real);
+    $('resultYearsHint').textContent = state.years + ' year' + (state.years === 1 ? '' : 's');
+    const growthEl = $('kpiGrowth');
+    if (d.interest > 0.5){
+      $('kpiGrowthLabel').textContent = 'INTEREST EARNED';
+      growthEl.textContent = money(d.interest);
+      growthEl.className = 'k-val green';
+    } else if (d.rate === 0 && d.contributed - d.real > 0.5){
+      $('kpiGrowthLabel').textContent = 'BUYING POWER LOST';
+      growthEl.textContent = money(d.contributed - d.real);
+      growthEl.className = 'k-val red';
+    } else {
+      $('kpiGrowthLabel').textContent = 'INTEREST EARNED';
+      growthEl.textContent = money(d.interest);
+      growthEl.className = 'k-val green';
+    }
+
+    const parts = [];
+    if (d.waitLoss !== null && d.waitLoss > 1) parts.push('⏳ Wait 10 years to start → you’d end up with ' + money(d.waitLoss) + ' less.');
+    if (d.crossoverYear) parts.push('📈 Interest beats everything you put in by year ' + Math.ceil(d.crossoverYear) + '.');
+    if (d.rate === 0 && d.infl > 0) parts.push('🔥 At ' + d.infl + '% inflation, ' + money(d.contributed) + ' buys what ' + money(d.real) + ' buys today.');
+    $('insight').textContent = parts.join(' ') || 'Adjust the sliders to see how time and rate change the outcome.';
+  }
+
+  function renderScriptOnly(){
+    const d = compute(state);
+    const beats = buildBeats(d, state);
+    const tb = timeBeats(beats, state.wpm);
+    $('wordCount').textContent = tb.words;
+    $('runtime').textContent = tb.total.toFixed(1) + 's';
+    const ol = $('beats');
+    ol.innerHTML = '';
+    tb.timed.forEach((b) => {
+      const li = document.createElement('li');
+      li.className = 'beat';
+      const t = document.createElement('div');
+      t.className = 't';
+      const rng = document.createElement('span');
+      rng.className = 'range';
+      rng.textContent = fmtClock(b.start) + '–' + fmtClock(b.end);
+      const lbl = document.createElement('span');
+      lbl.className = 'lbl';
+      lbl.textContent = b.label;
+      t.appendChild(rng); t.appendChild(lbl);
+      const p = document.createElement('p');
+      p.textContent = b.text;
+      li.appendChild(t); li.appendChild(p);
+      ol.appendChild(li);
+    });
+  }
+
+  function render(){
+    const d = compute(state);
+    renderKpis(d);
+    drawCard();
+    renderScriptOnly();
+    const box = $('captionBox');
+    if (!captionEdited || !box.value.trim()) box.value = buildCaption(d, state);
+    try { localStorage.setItem('wim_state_v1', JSON.stringify(state)); } catch (e) {}
+  }
+
+  function restoreState(){
+    try {
+      const raw = localStorage.getItem('wim_state_v1');
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== 'object') return;
+      for (const k of ['principal', 'monthly', 'rate', 'years', 'infl']) {
+        if (typeof saved[k] === 'number' && isFinite(saved[k])) state[k] = clamp(saved[k], FIELDS[k].min, FIELDS[k].max);
+      }
+      if (typeof saved.headline === 'string') state.headline = saved.headline;
+      if (typeof saved.headlineCustom === 'boolean') state.headlineCustom = saved.headlineCustom;
+      if (typeof saved.handle === 'string') state.handle = saved.handle;
+      if (typeof saved.wpm === 'number') state.wpm = clamp(saved.wpm, 110, 220);
+      if (typeof saved.presetId === 'string' && PRESETS.some((p) => p.id === saved.presetId)) state.presetId = saved.presetId;
+    } catch (e) {}
+  }
+
+  /* ════════════════ Small extra: handle edit via pill (prompt-free) ════════════════ */
+  // Keep a simple way to change the @handle: click the footer brand-sub line? Simpler: an input added below the card actions.
+  (function addHandleInput(){
+    const actions = document.querySelector('.card-actions');
+    if (!actions) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'field';
+    wrap.style.cssText = 'width:100%;max-width:378px;margin:2px 0 0';
+    wrap.innerHTML = '<label for="handleInput" style="display:block;font-size:12px;color:var(--muted);font-weight:600">Your @handle on the card</label>' +
+                     '<input id="handleInput" type="text" maxlength="28" autocomplete="off" spellcheck="false" style="width:100%;margin-top:5px;background:#0a1220;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:8px 10px;font-size:13px;outline:none">';
+    actions.parentNode.insertBefore(wrap, actions);
+    const inp = wrap.querySelector('#handleInput');
+    inp.value = state.handle;
+    inp.addEventListener('input', () => {
+      state.handle = inp.value;
+      captionEdited = false;
+      render();
+    });
+  })();
+
+  /* ════════════════ Boot ════════════════ */
+  restoreState();
+  if (!state.headline || !state.headline.trim()) state.headline = autoHeadline(state);
+  syncControlsFromState();
+  setActivePresetUI();
+  render();
+
+  // expose a tiny hook for automated verification
+  window.__WIM__ = { state, compute: () => compute(state), drawCard, applyPreset };
+})();
+</script>
+</body>
+</html>
