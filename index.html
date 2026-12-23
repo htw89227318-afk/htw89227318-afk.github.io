@@ -62,6 +62,38 @@
     font-size:16px;line-height:1.7;letter-spacing:-.01em;color:var(--muted);
   }
 
+  /* ---------- featured ---------- */
+  .featured{margin-top:56px}
+  .feature{display:block;color:inherit;text-decoration:none;margin-top:18px}
+  .feature:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .feature figure{margin:0}
+  .feature-frame{display:block;aspect-ratio:1900/700;overflow:hidden;border:1px solid var(--line);background:#eceae5}
+  .feature-frame img{
+    display:block;width:100%;height:100%;object-fit:cover;
+    transition:transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  @media (hover:hover){ .feature:hover .feature-frame img{transform:scale(1.015)} }
+  .feature-cap{display:flex;align-items:flex-start;gap:14px;margin-top:14px}
+  .feature-no{
+    padding-top:4px;font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--faint);
+    font-variant-numeric:tabular-nums;
+  }
+  .feature-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .feature-title{
+    font-size:20px;font-weight:600;line-height:1.32;letter-spacing:-.025em;color:var(--ink);
+    text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:transparent;text-underline-offset:6px;
+    transition:text-decoration-color .18s ease;
+  }
+  .feature-desc{margin:0;font-size:13.5px;line-height:1.6;letter-spacing:-.01em;color:var(--muted)}
+  .feature-arrow{
+    margin-left:auto;padding-top:2px;font-size:17px;line-height:1;font-weight:500;color:var(--muted);
+    transition:transform .2s cubic-bezier(.2,.7,.2,1),color .18s ease;
+  }
+  @media (hover:hover){
+    .feature:hover .feature-title{text-decoration-color:var(--ink)}
+    .feature:hover .feature-arrow{color:var(--ink);transform:translate(3px,-3px)}
+  }
+
   /* ---------- index ---------- */
   .index{margin-top:76px}
   .section-head{
@@ -113,7 +145,7 @@
   /* ---------- previews ---------- */
   .previews{margin-top:46px}
   .thumbs{
-    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
     margin:0;padding:0;list-style:none;
   }
   .thumb{display:block;color:inherit;text-decoration:none}
@@ -157,7 +189,14 @@
     .topline{font-size:10px;letter-spacing:.14em}
     h1{margin-top:34px;font-size:46px}
     .intro{margin-top:16px;font-size:15px;line-height:1.65}
-    .index{margin-top:52px}
+    .featured{margin-top:42px}
+    .feature{margin-top:14px}
+    .feature-cap{gap:10px;margin-top:11px}
+    .feature-no{padding-top:3px;font-size:11px}
+    .feature-title{font-size:17px;letter-spacing:-.02em}
+    .feature-desc{font-size:12.5px}
+    .feature-arrow{font-size:14px}
+    .index{margin-top:46px}
     .entry{
       grid-template-columns:30px minmax(0,1fr);
       grid-template-areas:"no main" ". meta";
@@ -171,7 +210,7 @@
     .entry .path{font-size:11px}
     .entry .arrow{font-size:14px}
     .previews{margin-top:34px}
-    .thumbs{gap:8px}
+    .thumbs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .thumb figcaption{margin-top:8px;font-size:10.5px}
     .thumb figcaption .n{margin-right:3px}
     .footer{margin-top:58px;flex-direction:column;gap:12px}
@@ -191,15 +230,48 @@
     </header>
 
     <main>
+      <section class="featured" aria-labelledby="featured-label">
+        <div class="section-head">
+          <span class="label" id="featured-label">Featured · 홈페이지 제작 샘플</span>
+          <span class="range">2026.12</span>
+        </div>
+        <a class="feature" href="./portfolio/#homepage">
+          <figure>
+            <span class="feature-frame"><img src="./portfolio/assets/mareblu-sample-hero.jpg" width="1900" height="700" alt="마레블루 감성숙소 홈페이지 콘셉트 시안 히어로 화면"></span>
+            <figcaption class="feature-cap">
+              <span class="feature-no">01</span>
+              <span class="feature-text">
+                <span class="feature-title">마레블루 — 감성숙소 홈페이지 콘셉트 시안</span>
+                <span class="feature-desc">바다 전망 독채 숙소용 원페이지 홈페이지 예시 시안 · 실제 인터랙티브 시안 확인 · 맞춤 제작 문의</span>
+              </span>
+              <span class="feature-arrow" aria-hidden="true">↗</span>
+            </figcaption>
+          </figure>
+        </a>
+      </section>
+
       <section class="index" aria-labelledby="index-label">
         <div class="section-head">
           <span class="label" id="index-label">Index</span>
-          <span class="range">01 — 03</span>
+          <span class="range">01 — 04</span>
         </div>
         <ol class="entries">
           <li>
-            <a class="entry" href="./comeondang/">
+            <a class="entry" href="./portfolio/#homepage">
               <span class="no">01</span>
+              <div class="body">
+                <h2 class="title">감성숙소 홈페이지 시안</h2>
+                <p class="desc">마레블루 — 감성숙소 홈페이지 콘셉트 시안</p>
+              </div>
+              <span class="meta">
+                <span class="path">/portfolio/#homepage</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="entry" href="./comeondang/">
+              <span class="no">02</span>
               <div class="body">
                 <h2 class="title">동네 매장 홈페이지 시안</h2>
                 <p class="desc">커몬댕댕 광주애견유치원·호텔 예시</p>
@@ -212,7 +284,7 @@
           </li>
           <li>
             <a class="entry" href="./portfolio/">
-              <span class="no">02</span>
+              <span class="no">03</span>
               <div class="body">
                 <h2 class="title">숏폼 · 카드뉴스 작업물</h2>
                 <p class="desc">포트폴리오 및 진행 방식 정리</p>
@@ -225,7 +297,7 @@
           </li>
           <li>
             <a class="entry" href="./whatif/">
-              <span class="no">03</span>
+              <span class="no">04</span>
               <div class="body">
                 <h2 class="title">What If Money Card Studio</h2>
                 <p class="desc">복리·적립 시나리오 카드 생성기</p>
@@ -242,10 +314,18 @@
       <section class="previews" aria-label="미리보기">
         <ul class="thumbs">
           <li>
+            <a class="thumb" href="./portfolio/#homepage">
+              <figure>
+                <span class="frame"><img src="./assets/thumbs/mareblu.jpg" width="640" height="640" alt="마레블루 감성숙소 홈페이지 콘셉트 시안 미리보기"></span>
+                <figcaption><span class="n">01</span>마레블루 시안</figcaption>
+              </figure>
+            </a>
+          </li>
+          <li>
             <a class="thumb" href="./comeondang/">
               <figure>
                 <span class="frame"><img src="./assets/thumbs/comeondang.jpg" width="640" height="640" alt="커몬댕댕 홈페이지 시안 미리보기"></span>
-                <figcaption><span class="n">01</span>커몬댕댕 시안</figcaption>
+                <figcaption><span class="n">02</span>커몬댕댕 시안</figcaption>
               </figure>
             </a>
           </li>
@@ -253,7 +333,7 @@
             <a class="thumb" href="./portfolio/">
               <figure>
                 <span class="frame"><img src="./assets/thumbs/portfolio.jpg" width="640" height="640" alt="숏폼·카드뉴스 포트폴리오 미리보기"></span>
-                <figcaption><span class="n">02</span>숏폼 · 카드뉴스</figcaption>
+                <figcaption><span class="n">03</span>숏폼 · 카드뉴스</figcaption>
               </figure>
             </a>
           </li>
@@ -261,7 +341,7 @@
             <a class="thumb" href="./whatif/">
               <figure>
                 <span class="frame"><img src="./assets/thumbs/whatif.jpg" width="640" height="640" alt="What If Money Card Studio 미리보기"></span>
-                <figcaption><span class="n">03</span>What If Money</figcaption>
+                <figcaption><span class="n">04</span>What If Money</figcaption>
               </figure>
             </a>
           </li>
